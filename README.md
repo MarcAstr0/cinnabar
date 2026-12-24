@@ -28,4 +28,4 @@ Arches, skimming rock, loops, rolls, long dives and mist runs build a chain; var
 Pushing to `main` publishes the site through Netlify (`netlify.toml`).
 
 Tests (Python with `playwright`, and Chrome): `tools/check.py fly`, `tools/check.py speed`, `tools/play.py out/play`, stills with `tools/shots.py out/x [name]`.
-Only library: three.js (MIT, `vendor/`).
+MIT licence, see `LICENSE`. Only library: three.js (MIT, `vendor/LICENSE`).
