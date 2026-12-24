@@ -1,0 +1,9 @@
+# No build step: only the files the game needs are copied and published.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r index.html og.jpg src vendor dist/"
+  publish = "dist"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

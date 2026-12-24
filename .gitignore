@@ -1,0 +1,5 @@
+out/
+dist/
+docs/
+.netlify/
+__pycache__/

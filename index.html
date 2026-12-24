@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinnabar</title>
+<meta name="description" content="Freestyle flying over an endless inked world of stone pillars, floating islands and mist.">
+<meta property="og:type" content="website"><meta property="og:title" content="Cinnabar"><meta property="og:description" content="Freestyle flying over an endless inked world of stone pillars, floating islands and mist."><meta property="og:url" content="https://cinnabar.marcastr0.com/"><meta property="og:image" content="https://cinnabar.marcastr0.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 9c7 1 11 4 15 8 4-4 8-7 15-8-5 5-9 8-12 11l-3 9-3-9C10 17 6 14 1 9z' fill='%23c0322f' stroke='%2317161b' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#17161b;--cream:#f0dfbd;--red:#c0322f;--gold:#e39a3c}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#4f9299;color:var(--ink);font-family:"P052","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;inset:0;pointer-events:none;transition:opacity .6s}
+#menu{background:radial-gradient(ellipse 62vw 78vh at 14vw 72vh,#f0dfbdf5 0,#f0dfbde0 38%,#f0dfbd8c 62%,#f0dfbd00 100%)}
+.title{position:absolute;left:6vw;bottom:9vh;width:min(40vw,760px);min-width:min(420px,88vw)}
+.title svg{display:block;width:100%;height:auto;overflow:visible}
+.title p{margin:14px 0 0 6px;font-size:19px;line-height:1.45;max-width:34em}
+.keys{margin:30px 0 0 6px;display:grid;grid-template-columns:auto 1fr;gap:7px 22px;font-size:clamp(16px,1.15vw,22px);line-height:1.35}.keys b{font-weight:700}
+.go{pointer-events:auto;margin:30px 0 0 4px;font-family:inherit;font-weight:700;font-size:clamp(20px,1.4vw,27px);line-height:1;color:var(--cream);background:var(--ink);border:0;border-radius:26px 20px 28px 18px;padding:15px 30px 16px;cursor:pointer}.go:hover{background:var(--red)}.go:focus-visible{outline:3px solid var(--cream);outline-offset:3px}.go:disabled{background:#17161b99;cursor:default}
+.score{position:absolute;right:30px;top:24px;text-align:right;font-variant-numeric:lining-nums tabular-nums}.score .n{font-size:34px;font-weight:700;line-height:1}.score .b{font-size:17px;margin-top:5px}
+.place{position:absolute;left:30px;top:24px;font-size:27px;font-style:italic;opacity:0;transition:opacity 1.4s}
+.chain{position:absolute;left:0;right:0;bottom:7vh;text-align:center;opacity:0;transition:opacity .35s;color:var(--ink)}.chain>*{position:relative}.chain::before{content:'';position:absolute;left:50%;top:50%;width:560px;height:190px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#f0dfbde6,#f0dfbda6 45%,#f0dfbd00)}.chain .w{font-size:32px;font-style:italic;font-weight:700;line-height:1.1}.chain .s{font-size:19px;margin-top:6px;font-variant-numeric:lining-nums}.chain i{display:block;height:4px;width:190px;margin:10px auto 0;background:var(--red);border-radius:3px;transform-origin:50%}
+.chain,.score,.place{text-shadow:0 0 14px #f0dfbdcc,0 0 4px #f0dfbdcc,0 0 2px #f0dfbd}
+.note{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;white-space:pre-wrap;text-align:center;font-size:17px;padding:7px 18px 8px;border-radius:18px 15px 19px 14px;background:#f0dfbdeb;opacity:0;transition:opacity .5s}
+.on{opacity:1!important}.off{opacity:0!important}
+.err{position:fixed;inset:0;display:grid;place-content:center;padding:40px;background:var(--cream);font-size:20px;text-align:center}
+.touch{display:none}@media (hover:none) and (pointer:coarse){.keys{display:none}.title .touch{display:block;background:#f0dfbdeb;border-radius:16px 13px 17px 12px;padding:12px 16px}}
+@media (max-height:640px){.title{bottom:4vh}.title svg{width:62%}.title p{font-size:16px}.keys{font-size:14px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="hud" id="play"><div class="place" id="place"></div><div class="score off" id="score"><div class="n" id="tot">0</div><div class="b" id="best"></div></div><div class="chain" id="chain"><div class="w" id="cw"></div><div class="s" id="cs"></div><i id="cb"></i></div><div class="note" id="note"></div></div>
+<div class="hud" id="menu"><div class="title">
+<svg viewBox="-8 -14 700 140" role="img" aria-label="Cinnabar"><g id="L" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+<div class="keys"><b>Mouse</b><span>steer, or use WASD / arrows</span><b>Space, click</b><span>beat your wings</span><b>Shift, right click</b><span>fold them and dive</span><b>Q, E</b><span>roll. Pull up hard and hold for a loop</span></div>
+<p class="touch">Cinnabar is made for a computer, with a mouse or keyboard. On a touch screen you can only drag to steer and hold to beat your wings.</p>
+<button class="go" id="go" disabled>Raising the rocks</button></div></div>
+<script type="module" src="src/main.js"></script></body></html>
